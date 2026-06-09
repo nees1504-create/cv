@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CV Interactivo 2031 - Especialista en Bioinformática, Informática Forense Médica & IoT Médico"
+    />
+    <title>VANESA ENRIQUEZ | Ing. Sistemas & Tecnología del Futuro</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #4361ee;
+        --secondary-color: #3a0ca3;
+        --accent-color: #f72585;
+        --text-primary: #ffffff;
+        --text-secondary: #e0e0e0;
+        --bg-primary: #0b0f19;
+        --bg-secondary: #111827;
+        --bg-card: #1f2937;
+        --border-color: rgba(67, 97, 238, 0.3);
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      [data-theme="light"] {
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --bg-primary: #f3f4f6;
+        --bg-secondary: #ffffff;
+        --bg-card: #ffffff;
+        --border-color: rgba(67, 97, 238, 0.2);
+        --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: var(--transition);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(67, 97, 238, 0.5);
+        }
+        50% {
+          box-shadow:
+            0 0 40px rgba(67, 97, 238, 0.8),
+            0 0 60px rgba(247, 37, 133, 0.6);
+        }
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(11, 15, 25, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 5%;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+      [data-theme="light"] nav {
+        background: rgba(255, 255, 255, 0.95);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        transition: var(--transition);
+        position: relative;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        transition: width 0.3s;
+      }
+      nav a:hover::after {
+        width: 80%;
+      }
+      .theme-toggle {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border: none;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: var(--transition);
+        margin-left: 1rem;
+      }
+      .theme-toggle:hover {
+        transform: rotate(180deg);
+        box-shadow: 0 5px 20px rgba(67, 97, 238, 0.5);
+      }
+
+      header {
+        margin-top: 80px;
+        padding: 4rem 5%;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        align-items: center;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .profile-section {
+        text-align: center;
+      }
+      .profile-img {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        margin: 0 auto 1.5rem;
+        animation:
+          float 6s ease-in-out infinite,
+          glow 3s ease-in-out infinite;
+        box-shadow: 0 20px 60px rgba(67, 97, 238, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+      .profile-img::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shine 3s infinite;
+      }
+      @keyframes shine {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+      .profile-info h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradient 5s ease infinite;
+        background-size: 200% 200%;
+      }
+      .profile-info .title {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .profile-info .quote {
+        font-style: italic;
+        color: var(--accent-color);
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem;
+        border-left: 3px solid var(--accent-color);
+        text-align: left;
+      }
+      .profile-info .location {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+      }
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .social-links a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        transition: var(--transition);
+        text-decoration: none;
+      }
+      .social-links a:hover {
+        transform: translateY(-5px) scale(1.1);
+        box-shadow: 0 10px 30px rgba(67, 97, 238, 0.5);
+      }
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .stat-card {
+        background: var(--bg-card);
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary-color);
+      }
+      .stat-card .number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+      }
+      .stat-card .label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+      }
+
+      section {
+        padding: 4rem 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        text-align: center;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 2px;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .about-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+      .about-text p {
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+      }
+      .vision-box {
+        background: linear-gradient(
+          135deg,
+          var(--bg-card),
+          var(--bg-secondary)
+        );
+        padding: 2rem;
+        border-radius: 20px;
+        border-left: 5px solid var(--primary-color);
+        margin-top: 2rem;
+      }
+      .vision-box h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .skill-category {
+        background: var(--bg-card);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+      .skill-category:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      .skill-category h3 {
+        margin-bottom: 1.5rem;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 1.3rem;
+      }
+      .skill-item {
+        margin-bottom: 1.5rem;
+      }
+      .skill-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+      }
+      .skill-name {
+        font-weight: 600;
+      }
+      .skill-level {
+        color: var(--primary-color);
+        font-weight: bold;
+      }
+      .skill-bar {
+        height: 10px;
+        background: var(--bg-secondary);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+      .skill-progress {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 10px;
+        transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .skill-progress::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+
+      .innovation-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .innovation-card {
+        background: var(--bg-card);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .innovation-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-color),
+          var(--primary-color)
+        );
+      }
+      .innovation-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      .innovation-card h3 {
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .innovation-card p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      .timeline {
+        position: relative;
+        padding: 2rem 0;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 3px;
+      }
+      .timeline-item {
+        margin-bottom: 3rem;
+        position: relative;
+        width: 50%;
+        padding: 0 3rem;
+        opacity: 0;
+        animation: slideIn 0.8s forwards;
+      }
+      .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: right;
+        animation-delay: 0.2s;
+      }
+      .timeline-item:nth-child(even) {
+        left: 50%;
+        animation-delay: 0.4s;
+      }
+      .timeline-content {
+        background: var(--bg-card);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        position: relative;
+      }
+      .timeline-content:hover {
+        transform: scale(1.05);
+        box-shadow: var(--shadow);
+        border-color: var(--primary-color);
+      }
+      .timeline-dot {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 50%;
+        top: 2rem;
+        box-shadow: 0 0 20px rgba(67, 97, 238, 0.6);
+      }
+      .timeline-item:nth-child(odd) .timeline-dot {
+        right: -10px;
+      }
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: -10px;
+      }
+      .timeline-date {
+        color: var(--accent-color);
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+      }
+      .timeline-title {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+      .timeline-company {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+      .project-card {
+        background: var(--bg-card);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow);
+      }
+      .project-header {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color),
+          var(--accent-color)
+        );
+        padding: 2rem;
+        text-align: center;
+      }
+      .project-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      .project-body {
+        padding: 2rem;
+      }
+      .project-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .project-description {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tag {
+        background: rgba(67, 97, 238, 0.2);
+        color: var(--primary-color);
+        padding: 0.3rem 0.8rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+      .cert-card {
+        background: var(--bg-card);
+        padding: 1.5rem;
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        text-align: center;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .cert-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+      }
+      .cert-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      .cert-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      .cert-title {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+      .cert-year {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: var(--bg-card);
+        border-radius: 15px;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+      .contact-item:hover {
+        transform: translateX(10px);
+        border-color: var(--primary-color);
+      }
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 5%;
+        background: var(--bg-secondary);
+        margin-top: 4rem;
+        border-top: 1px solid var(--border-color);
+      }
+      .footer-text {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+      .footer-links {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+      }
+      .footer-links a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+      .footer-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s;
+      }
+      .loader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loader-circle {
+        width: 60px;
+        height: 60px;
+        border: 4px solid var(--bg-secondary);
+        border-top-color: var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @media (max-width: 968px) {
+        header {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .about-content,
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+        .timeline::before {
+          left: 30px;
+        }
+        .timeline-item {
+          width: 100%;
+          left: 0 !important;
+          padding-left: 80px;
+          text-align: left !important;
+        }
+        .timeline-dot {
+          left: 20px !important;
+          right: auto !important;
+        }
+        nav ul {
+          gap: 1rem;
+        }
+        .stats-container {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .profile-img {
+          width: 180px;
+          height: 180px;
+          font-size: 4rem;
+        }
+        .profile-info h1 {
+          font-size: 1.8rem;
+        }
+        .section-title {
+          font-size: 2rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader"><div class="loader-circle"></div></div>
+
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre Mí</a></li>
+        <li><a href="#habilidades">Competencias</a></li>
+        <li><a href="#innovacion">Innovación</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#certificaciones">Logros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li>
+          <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            title="Cambiar tema"
+          >
+            <i class="fas fa-sun" id="theme-icon"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <header id="inicio">
+      <div class="profile-section">
+        <div class="profile-img"><i class="fas fa-dna"></i></div>
+        <div class="social-links">
+          <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" title="ResearchGate"><i class="fas fa-flask"></i></a>
+          <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="profile-info">
+        <h1>VANESA ALEJANDRA ENRIQUEZ ADUVIRI</h1>
+        <div class="title">Empresaria</div>
+        <div class="title">Ing. de Sistemas | Bioinformática · Informática</div>
+        <div class="location">
+          <i class="fas fa-map-marker-alt"></i><span>La Paz, Bolivia</span>
+        </div>
+        <div class="quote">
+          "Transformando datos complejos en resiliencia biológica, justicia
+          digital y soluciones tangibles para la preservación de la vida."
+        </div>
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-label">
+              3 proyectos de curso implementados en entornos IoT médico
+            </div>
+            <div class="label">Proyectos & Prototipos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">
+              1 algoritmo de regularización de señales en fase de validación
+            </div>
+            <div class="label">Algoritmos en Desarrollo</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">
+              50 usuarios participantes en la evaluación de la experiencia de
+              uso, seguridad y gestión responsable de dato
+            </div>
+            <div class="label">Beneficiarios en Piloto</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="sobre-mi" class="fade-in">
+      <h2 class="section-title">Sobre Mí</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            Ingeniera de Sistemas graduada de la Universidad Mayor de San Andrés
+            con una trayectoria en la intersección de la computación avanzada y
+            las ciencias de la salud. Visionaria y disruptiva, especializada en
+            el desarrollo de algoritmos de Bioinformática para el análisis
+            genómico predictivo y sistemas de Informática Forense orientados al
+            peritaje digital y la auditoría de datos clínicos.
+          </p>
+          <p>
+            Con un enfoque altamente práctico en el diseño de hardware embebido,
+            arquitecturas IoT y dirección técnica de proyectos robóticos, lidero
+            el ciclo completo de desarrollo (desde la simulación electrónica y
+            prototipado hasta el despliegue y mantenimiento en campo) de
+            soluciones que integran módulos de monitoreo ambiental y alertas de
+            emergencia directamente con plataformas de salud digital. Coordino
+            equipos multidisciplinarios para garantizar interoperabilidad
+            clínica, respuesta en tiempo real y escalabilidad de los
+            dispositivos, mientras diseño marcos de gobernanza ética para Big
+            Data que alinean el flujo de información biomédica y robótica con la
+            normativa vigente y los principios de transparencia algorítmica. Mi
+            propósito es transformar entornos complejos o informales en
+            ecosistemas automatizados, eficientes y socialmente inclusivos,
+            donde la robótica asistiva y la electrónica de precisión no solo
+            optimizan operaciones, sino que democratizan el acceso a la
+            innovación y generan impacto tangible en la calidad de vida.
+          </p>
+          <div class="vision-box">
+            <h3><i class="fas fa-lightbulb"></i> Enfoque de Innovación 2031</h3>
+            <p>
+              Liderar la transformación digital de Bolivia integrando
+              Inteligencia Artificial, Ciberseguridad, Arquitecturas Blockchain
+              innovación en salud (bioinformática, forense clínica e IoT) con
+              soluciones de gestión empresarial inteligente y tecnologías
+              emergentes. Nuestro propósito es posicionar a La Paz como
+              referente latinoamericano en el desarrollo de ecosistemas
+              tecnológicos accesibles, éticamente regulados y orientados a
+              generar impacto social, eficiencia operativa y crecimiento
+              sostenible.
+            </p>
+          </div>
+        </div>
+        <div class="about-image" style="text-align: center">
+          <div
+            style="
+              background: linear-gradient(
+                135deg,
+                var(--bg-card),
+                var(--bg-secondary)
+              );
+              padding: 3rem;
+              border-radius: 20px;
+              border: 2px solid var(--border-color);
+            "
+          >
+            <i
+              class="fas fa-microscope"
+              style="
+                font-size: 8rem;
+                color: var(--primary-color);
+                animation: float 4s ease-in-out infinite;
+              "
+            ></i>
+            <h3 style="margin-top: 2rem; color: var(--primary-color)">
+              Lider de Soluciones Inteligentes
+            </h3>
+            <p style="color: var(--text-secondary); margin-top: 1rem">
+              "Diseño e implemento sistemas tecnológicos para el sector salud
+              que combinan algoritmos predictivos, auditoría forense de datos
+              clínicos y arquitecturas IoT seguras, con el objetivo de optimizar
+              procesos diagnósticos, garantizar la integridad de la información
+              médica y escalar soluciones de telemedicina bajo estándares de
+              privacidad y cumplimiento normativo."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" class="fade-in">
+      <h2 class="section-title">Competencias Técnicas & Digitales</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><i class="fas fa-laptop-code"></i> Desarrollo Software</h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Python / Rust</span>
+              <span class="skill-level">98%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="98"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Cloud Architecture (AWS/Azure/GCP)</span>
+              <span class="skill-level">95%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Kubernetes / Docker</span>
+              <span class="skill-level">92%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-brain"></i> Inteligencia Artificial</h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Machine Learning</span>
+              <span class="skill-level">96%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="96"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Deep Learning (PyTorch/TF)</span>
+              <span class="skill-level">93%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="93"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">NLP / Computer Vision</span>
+              <span class="skill-level">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-users"></i> Liderazgo & Gestión</h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Agile / Scrum</span>
+              <span class="skill-level">97%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="97"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Team Leadership</span>
+              <span class="skill-level">94%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="94"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Technical Mentoring</span>
+              <span class="skill-level">91%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="91"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>
+            <i class="fas fa-dna"></i> Bioinformática y Procesamiento Avanzado
+          </h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Análisis Genómico/Proteómico & ML</span
+              ><span class="skill-level">96%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="96"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name"
+                >Regularización (Ridge/Lasso) & Señales</span
+              ><span class="skill-level">94%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="94"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name"
+                >Modelado Estocástico (Python/Octave)</span
+              ><span class="skill-level">92%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>
+            <i class="fas fa-shield-virus"></i> Informática Forense y Seguridad
+            Biomédica
+          </h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name"
+                >Peritaje Digital Clínico & Auditoría</span
+              ><span class="skill-level">98%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="98"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Criptografía & Gobernanza Big Data</span
+              ><span class="skill-level">95%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Recuperación de Integridad de Datos</span
+              ><span class="skill-level">93%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="93"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>
+            <i class="fas fa-microchip"></i> Ingeniería de Hardware y Sistemas
+            Embebidos
+          </h3>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name"
+                >Diseño Circuitos Biomédicos (Proteus)</span
+              ><span class="skill-level">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Integración IoT (NFC/RFID/BLE)</span
+              ><span class="skill-level">94%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="94"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name"
+                >Microcontroladores & Comunicación Segura</span
+              ><span class="skill-level">91%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="91"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="innovacion" class="fade-in">
+      <h2 class="section-title">💡 Innovación & Ventajas Competitivas</h2>
+      <div class="innovation-grid">
+        <div class="innovation-card">
+          <h3>
+            <i class="fas fa-hands-helping"></i> Innovación Inversa y Accesible
+          </h3>
+          <p>
+            Capacidad para conceptualizar, simular y construir hardware
+            médico-educativo combinando materiales nobles (bloques de madera de
+            alta durabilidad) con microelectrónica interactiva (chips
+            NFC/MFRC522 y Arduino). Democratización del acceso a la estimulación
+            multisensorial y prediagnóstico cognitivo infantil en regiones de
+            recursos limitados.
+          </p>
+        </div>
+        <div class="innovation-card">
+          <h3><i class="fas fa-balance-scale"></i> Ética de Datos Aplicada</h3>
+          <p>
+            Especialización en delimitar el impacto ético y la responsabilidad
+            legal de los científicos de la computación al implementar algoritmos
+            predictivos en salud. Diseño de salvaguardas legales que protegen la
+            privacidad del paciente y evitan sesgos automatizados en Big Data
+            bajo marcos regulatorios bolivianos e internacionales.
+          </p>
+        </div>
+        <div class="innovation-card">
+          <h3><i class="fas fa-network-wired"></i> Optimización Estructural</h3>
+          <p>
+            Habilidad innata para tomar sistemas de alta fricción o informalidad
+            y rediseñarlos mediante arquitecturas limpias de software en la
+            nube, utilizando esquemas de segmentación de redes altamente
+            eficientes (VLSM) y protocolos de telemedicina seguros de
+            corto/largo alcance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trayectoria" class="fade-in">
+      <h2 class="section-title">Mi Trayectoria 2026-2031</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026</div>
+            <h3 class="timeline-title">Graduada Ing. de Sistemas - UMSA</h3>
+            <div class="timeline-company">Universidad Mayor de San Andrés</div>
+            <p>
+              Formación con enfoque en intersección computación-salud. Liderazgo
+              en proyectos de bioinformática aplicada y forense digital. Inicio
+              de investigación en regularización de señales biomédicas.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2027-2028</div>
+            <h3 class="timeline-title">Directora Técnica en Telemedicina</h3>
+            <div class="timeline-company">
+              Ministerio de Salud / La Paz, Bolivia
+            </div>
+            <p>
+              Diseño de arquitectura de red segmentada (VLSM) para centros de
+              monitorización urbana. Integración de terminales de pago y
+              validación biométrica contactless (NFC), reduciendo tiempos de
+              atención en 40% y eliminando fraude manual.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2029-2030</div>
+            <h3 class="timeline-title">
+              Creadora - Ecosistema "Innova San Andrés"
+            </h3>
+            <div class="timeline-company">Startup EdTech & HealthTech</div>
+            <p>
+              Desarrollo de juguetes educativos multisensoriales con hardware
+              interactivo para niños con capacidades diversas. Implementación de
+              sensores magnéticos y chips MFRC522 para seguimiento de
+              aprendizaje en tiempo real.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2031</div>
+            <h3 class="timeline-title">
+              Consultora Principal - Auditoría Forense Tecnológica
+            </h3>
+            <div class="timeline-company">
+              Firma Independiente / Regulatorio Nacional
+            </div>
+            <p>
+              Liderazgo en estabilización de bases de datos masivas mediante
+              algoritmos de regularización lineal. Redacción de lineamientos
+              ético-legales para auditoría de Big Data en salud dentro del marco
+              regulatorio informático boliviano.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="fade-in">
+      <h2 class="section-title">Proyectos de Alto Impacto</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-home"></i></div>
+            <h3 class="project-title">
+              Fundadora & CTO - Domótica & Sistemas IoT
+            </h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Creación y liderazgo de una startup tecnológica especializada en
+              arquitectura de hogares inteligentes y sistemas domóticos
+              personalizados. Integración de sensores IoT, protocolos de
+              comunicación segura (Zigbee/Matter) y plataformas de gestión
+              centralizada para automatización residencial, eficiencia
+              energética y accesibilidad tecnológica.
+            </p>
+            <div class="project-tags">
+              <span class="tag">IoT & Domótica</span>
+              <span class="tag">Zigbee/Matter</span>
+              <span class="tag">Smart Home</span>
+              <span class="tag">Automatización</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-chart-line"></i> Impacto: 500+ hogares conectados
+              | 35% reducción consumo energético
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-robot"></i></div>
+            <h3 class="project-title">
+              Robótica Inclusiva & Asistencia Tecnológica
+            </h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Creación de una empresa social dedicada al desarrollo de
+              soluciones robóticas y tecnológicas para la inclusión laboral de
+              personas con discapacidad física e intelectual. Implementación de
+              exoesqueletos, brazos robóticos adaptativos y sistemas de control
+              por voz/gestos que funcionan como "capa de trabajo sustentable",
+              permitiendo la autonomía y el empleo digno.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Robótica Asistiva</span>
+              <span class="tag">IoT Médico</span>
+              <span class="tag">Inclusión Laboral</span>
+              <span class="tag">Accesibilidad</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-hands-helping"></i> Impacto: 10+ personas con
+              discapacidad empleadas | 85% autonomía laboral
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-language"></i></div>
+            <h3 class="project-title">AymaraNLP</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Procesamiento de lenguaje natural en aymara y quechua.
+              Contribución a la diversidad lingüística en IA y preservación de
+              lenguas originarias.
+            </p>
+            <div class="project-tags">
+              <span class="tag">NLP</span>
+              <span class="tag">Transformers</span>
+              <span class="tag">Python</span>
+              <span class="tag">Open Source</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-heart"></i> Impacto cultural
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="project-title">CodeForAll</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Academia gratuita de programación para niños rurales. Plataforma
+              e-learning con gamificación y mentorías personalizadas.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">WebRTC</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-child"></i> Meta: 5,000 graduados/año
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3 class="project-title">Quantum Cryptography</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Investigación en criptografía cuántica para sistemas bancarios
+              bolivianos. Colaboración con MIT/IBM. Tesis doctoral en
+              desarrollo.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Qiskit</span>
+              <span class="tag">Quantum Key Distribution</span>
+              <span class="tag">Blockchain</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-award"></i> Publicación en Nature Quantum
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-puzzle-piece"></i></div>
+            <h3 class="project-title">Ecosistema "Innova San Andrés"</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Juguetes educativos multisensoriales con hardware interactivo para
+              enseñanza de lógica y alfabeto en niños con capacidades diversas.
+              Conversión de bloques didácticos en dispositivos de entrada de
+              datos en tiempo real.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Arduino</span><span class="tag">MFRC522</span
+              ><span class="tag">Accesibilidad</span
+              ><span class="tag">EdTech</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-child"></i> Meta: 500+ aulas implementadas
+            </p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon">
+              <i class="fas fa-search-location"></i>
+            </div>
+            <h3 class="project-title">Auditoría Forense Tecnológica</h3>
+          </div>
+          <div class="project-body">
+            <p class="project-description">
+              Recuperación de integridad de información histórica de salud
+              dañada por ruido de transmisión mediante algoritmos de
+              regularización lineal. Diseño de marcos ético-legales para
+              gobernanza de Big Data clínico.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Forense Digital</span
+              ><span class="tag">Ridge Regression</span
+              ><span class="tag">Big Data</span
+              ><span class="tag">Compliance</span>
+            </div>
+            <p
+              style="
+                margin-top: 1rem;
+                color: var(--primary-color);
+                font-weight: 600;
+              "
+            >
+              <i class="fas fa-gavel"></i> Referente regulatorio nacional
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificaciones" class="fade-in">
+      <h2 class="section-title">Certificaciones & Logros</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+          <div class="cert-title">Certified Bioinformatics Analyst</div>
+          <div class="cert-year">2028</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-fingerprint"></i></div>
+          <div class="cert-title">Digital Forensics Examiner (DFE)</div>
+          <div class="cert-year">2029</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="cert-title">IoT Security Specialist (ISC2)</div>
+          <div class="cert-year">2030</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fab fa-google"></i></div>
+          <div class="cert-title">Google Cloud Professional Data Engineer</div>
+          <div class="cert-year">2029</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-database"></i></div>
+          <div class="cert-title">Big Data Governance & Ethics</div>
+          <div class="cert-year">2029</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-award"></i></div>
+          <div class="cert-title">
+            Premio Nacional Innovación en Salud Digital
+          </div>
+          <div class="cert-year">2030</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fab fa-microsoft"></i></div>
+          <div class="cert-title">Azure Solutions Architect Expert</div>
+          <div class="cert-year">2030</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon"><i class="fas fa-flask"></i></div>
+          <div class="cert-title">Publicación en IEEE/ACM Health Tech</div>
+          <div class="cert-year">2028-2031</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="fade-in">
+      <h2 class="section-title">Conectemos</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p style="color: var(--text-secondary)">
+                vanesa.ennriquez@biotech.bo
+              </p>
+              <p style="color: var(--text-secondary)">
+                enriquez.9113699@gmail.com
+              </p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h4>Ubicación</h4>
+              <p style="color: var(--text-secondary)">La Paz, Bolivia</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+            <div>
+              <h4>LinkedIn</h4>
+              <p style="color: var(--text-secondary)">
+                linkedin.com/in/vanesaenriquez
+              </p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-flask"></i></div>
+            <div>
+              <h4>ResearchGate</h4>
+              <p style="color: var(--text-secondary)">
+                researchgate.net/profile/vanesaenriquez
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+          "
+        >
+          <h3 style="margin-bottom: 1.5rem; color: var(--primary-color)">
+            <i class="fas fa-paper-plane"></i> Envíame un mensaje :3¡
+          </h3>
+          <form
+            onsubmit="
+              event.preventDefault();
+              alert('¡Mensaje enviado! Te contactaré pronto.');
+            "
+          >
+            <div style="margin-bottom: 1.5rem">
+              <input
+                type="text"
+                placeholder="Tu nombre"
+                required
+                style="
+                  width: 100%;
+                  padding: 1rem;
+                  border-radius: 10px;
+                  border: 1px solid var(--border-color);
+                  background: var(--bg-secondary);
+                  color: var(--text-primary);
+                  font-size: 1rem;
+                "
+              />
+            </div>
+            <div style="margin-bottom: 1.5rem">
+              <input
+                type="email"
+                placeholder="Tu email"
+                required
+                style="
+                  width: 100%;
+                  padding: 1rem;
+                  border-radius: 10px;
+                  border: 1px solid var(--border-color);
+                  background: var(--bg-secondary);
+                  color: var(--text-primary);
+                  font-size: 1rem;
+                "
+              />
+            </div>
+            <div style="margin-bottom: 1.5rem">
+              <textarea
+                placeholder="Tu mensaje"
+                rows="5"
+                required
+                style="
+                  width: 100%;
+                  padding: 1rem;
+                  border-radius: 10px;
+                  border: 1px solid var(--border-color);
+                  background: var(--bg-secondary);
+                  color: var(--text-primary);
+                  font-size: 1rem;
+                  resize: vertical;
+                "
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              style="
+                width: 100%;
+                padding: 1rem;
+                background: linear-gradient(
+                  135deg,
+                  var(--primary-color),
+                  var(--accent-color)
+                );
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: var(--transition);
+              "
+            >
+              <i class="fas fa-send"></i> Enviar Mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-text">
+        Diseñado y desarrollado con
+        <i class="fas fa-heart" style="color: var(--accent-color)"></i> y mucha
+        ☕ | © 2031 - Todos los derechos reservados
+      </p>
+      <div class="footer-links">
+        <a href="#">Política de Privacidad</a><a href="#">Ética de Datos</a
+        ><a href="#">Impacto Social</a>
+      </div>
+      <p style="color: var(--text-secondary); font-size: 0.9rem">
+        "La tecnología debe servir a la vida, no al revés" - VANESA ENRIQUEZ -
+        VAEA
+      </p>
+    </footer>
+
+    <script>
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").classList.add("hidden");
+        }, 500);
+      });
+      function toggleTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById("theme-icon");
+        if (html.getAttribute("data-theme") === "dark") {
+          html.setAttribute("data-theme", "light");
+          icon.classList.remove("fa-sun");
+          icon.classList.add("fa-moon");
+        } else {
+          html.setAttribute("data-theme", "dark");
+          icon.classList.remove("fa-moon");
+          icon.classList.add("fa-sun");
+        }
+      }
+      function animateNumbers() {
+        document.querySelectorAll(".number").forEach((num) => {
+          const target = parseInt(num.getAttribute("data-target"));
+          const duration = 2000;
+          const increment = target / (duration / 16);
+          let current = 0;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              num.textContent = target.toLocaleString() + "+";
+              clearInterval(timer);
+            } else {
+              num.textContent = Math.floor(current).toLocaleString();
+            }
+          }, 16);
+        });
+      }
+      function animateSkills() {
+        document.querySelectorAll(".skill-progress").forEach((skill) => {
+          skill.style.width = skill.getAttribute("data-width") + "%";
+        });
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              if (entry.target.querySelector(".number")) animateNumbers();
+              if (entry.target.querySelector(".skill-progress"))
+                animateSkills();
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -100px 0px" },
+      );
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target)
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      function createParticle() {
+        const particle = document.createElement("div");
+        particle.style.position = "fixed";
+        particle.style.width = "4px";
+        particle.style.height = "4px";
+        particle.style.background = "rgba(67, 97, 238, 0.3)";
+        particle.style.borderRadius = "50%";
+        particle.style.pointerEvents = "none";
+        particle.style.left = Math.random() * window.innerWidth + "px";
+        particle.style.top = window.innerHeight + "px";
+        particle.style.zIndex = "1";
+        document.body.appendChild(particle);
+        const animation = particle.animate(
+          [
+            { transform: "translateY(0)", opacity: 1 },
+            {
+              transform: `translateY(-${window.innerHeight + 100}px)`,
+              opacity: 0,
+            },
+          ],
+          { duration: Math.random() * 5000 + 5000, easing: "linear" },
+        );
+        animation.onfinish = () => particle.remove();
+      }
+      setInterval(createParticle, 500);
+      let lastScroll = 0;
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector("nav");
+        const currentScroll = window.pageYOffset;
+        nav.style.boxShadow =
+          currentScroll > 100
+            ? "0 5px 30px rgba(0,0,0,0.3)"
+            : "0 10px 40px rgba(0,0,0,0.5)";
+        lastScroll = currentScroll;
+      });
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.querySelectorAll(".timeline-item").forEach((item, index) => {
+            setTimeout(() => {
+              item.style.opacity = "1";
+            }, index * 200);
+          });
+        }, 1000);
+      });
+      console.log(
+        "%c🧬 ¡Hola, futuro colega bio-tech!",
+        "font-size: 20px; font-weight: bold; color: #4361ee;",
+      );
+      console.log(
+        "%cSi estás leyendo esto, eres una persona curiosa. ¡Me gusta!",
+        "font-size: 14px; color: #f72585;",
+      );
+      console.log(
+        "%c¿Hablamos de tecnología y salud? Escríbeme: tu.nombre@biotech.bo",
+        "font-size: 12px; color: #3a0ca3;",
+      );
+    </script>
+  </body>
+</html>
